@@ -43,6 +43,7 @@ COLORS = {
     "UI_THEME_PROGRESS_BAR_COLOR":   ("#e9b649", "Power bar on Actor buttons (original #00FF00)"),
     "UI_THEME_PROGRESS_BG_COLOR":    ("#2C1810", "Background of the power bar (original #008800)"),
     "UI_THEME_CHART_LINE_COLOR":     ("#e9b649", "Default chart line color (original #00FF00)"),
+    "UI_THEME_TEXT_COLOR":           ("#ffffff", "General text color: titles, labels, values, menus and dialogs (original #ffffff)"),
 }
 
 # --------------------------------------------------------------------------
@@ -131,6 +132,11 @@ def transform(s, C, F):
     if C.get("progress_bar") or C.get("progress_bg"):
         crep("progress", r'("& \.MuiLinearProgress-bar":\{backgroundColor:")(%s)("\},backgroundColor:")(%s)(")' % (HEX, HEX),
              lambda m: m[1] + (C.get("progress_bar") or m[2]) + m[3] + (C.get("progress_bg") or m[4]) + m[5], 5)
+    if C.get("text"):
+        t = C["text"]
+        rgb = ",".join(str(int(t[i:i + 2], 16)) for i in (1, 3, 5))
+        txt = 'palette:{mode:"dark",text:{primary:"%s",secondary:"rgba(%s,0.7)",disabled:"rgba(%s,0.5)"},' % (t, rgb, rgb)
+        crep("text", r'palette:\{mode:"dark",', lambda m: txt, 2)
     if C.get("chart_line"):
         crep("chart_line", r'\|\|"%s",width:2,shape:"spline"' % HEX, lambda m: '||"%s",width:2,shape:"spline"' % C["chart_line"])
         crep("chart_line_default", r'\{name:"linecolor",default:"%s"' % HEX, lambda m: '{name:"linecolor",default:"%s"' % C["chart_line"])
@@ -186,7 +192,8 @@ def read_theme(cbpi):
         ("secondary_dark", "UI_THEME_SECONDARY_DARK_COLOR"), ("secondary_light", "UI_THEME_SECONDARY_LIGHT_COLOR"),
         ("appbar", "UI_THEME_APPBAR_COLOR"), ("page_bg", "UI_THEME_PAGE_BG_COLOR"), ("dashboard_bg", "UI_THEME_DASHBOARD_BG_COLOR"), ("paper", "UI_THEME_PAPER_COLOR"),
         ("card_bg", "UI_THEME_CARD_BG_COLOR"), ("progress_bar", "UI_THEME_PROGRESS_BAR_COLOR"),
-        ("progress_bg", "UI_THEME_PROGRESS_BG_COLOR"), ("chart_line", "UI_THEME_CHART_LINE_COLOR"))}
+        ("progress_bg", "UI_THEME_PROGRESS_BG_COLOR"), ("chart_line", "UI_THEME_CHART_LINE_COLOR"),
+        ("text", "UI_THEME_TEXT_COLOR"))}
     F = {"main": font("UI_FONT_MAIN"), "plot": font("UI_FONT_PLOT"), "cards": font("UI_FONT_CARDS")}
     return C, F
 

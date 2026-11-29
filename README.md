@@ -2,7 +2,7 @@
 
 Плагин CraftBeerPi4: цвета и шрифты интерфейса настраиваются прямо в Settings.
 
-- 11 полей цветов в формате #RRGGBB (UI_THEME_PRIMARY_COLOR, UI_THEME_SECONDARY_COLOR и т.д.);
+- 13 полей цветов в формате #RRGGBB (UI_THEME_PRIMARY_COLOR, UI_THEME_SECONDARY_COLOR и т.д.), включая общий цвет текста UI_THEME_TEXT_COLOR (по умолчанию #ffffff, как в оригинале);
 - 3 выпадающих списка шрифтов (UI_FONT_MAIN, UI_FONT_PLOT, UI_FONT_CARDS);
 - значение "Original" оставляет оригинальный цвет или шрифт.
 
